@@ -3,126 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>bigch0pper, Post Fiat testnet validator</title>
-<meta name="description" content="An independent Post Fiat testnet validator, with its live agreement record.">
-<meta name="theme-color" content="#d5e5d3">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23d5e5d3'/%3E%3Cpath d='M3 3h2v10H3zM7 3h2v10H7zM11 3h2v10h-2z' fill='%230f4a36'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Besley:wght@500;900&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<title>bigch0pper | Post Fiat validator</title>
+<meta name="description" content="An independent Post Fiat testnet validator, with its live record drawn one gold block per ledger.">
+<meta name="theme-color" content="#08090b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cpath d='M40 40 160 160m0-120L40 160H160' stroke='%23ffb326' stroke-width='24' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{--paper:#d5e5d3;--rule:#a9c6ab;--ink:#0f4a36;--text:#17302a;--red:#b0281f;--white:#f3f8f1}
+@font-face{font-family:Geist;src:url(assets/geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--room:#08090b;--edge:#2d3036;--fg:#eceef1;--muted:#a3a8b2;--gold:#ffb326;--red:#ff7a66;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:var(--paper);color:var(--text);font:400 1.0625rem/1.55 "Public Sans",system-ui,sans-serif}
-.page{width:min(68rem,100% - 2.5rem);margin:0 auto;padding:clamp(2.5rem,7vw,5.5rem) 0 4rem}
-a{color:var(--ink);font-weight:600;text-underline-offset:.2em}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-h1{font:900 clamp(3rem,12.5vw,9rem)/.95 Besley,Georgia,serif;letter-spacing:-.035em;color:var(--ink);margin-left:-.04em}
-h2{font:900 1.5rem/1.2 Besley,Georgia,serif;color:var(--ink)}
-.intro{font-size:clamp(1.125rem,2vw,1.375rem);max-width:40ch;margin-top:clamp(1.75rem,4vw,3rem)}
-.record{margin-top:clamp(2.5rem,6vw,4.5rem)}
-.marks{display:block;width:100%;height:0;margin-top:1.25rem}
-.result{font:500 clamp(1.25rem,2.6vw,1.75rem)/1.35 Besley,Georgia,serif;color:var(--ink)}
-.missed{color:var(--red)}
-.longer{margin-top:1.25rem;max-width:62ch}
-.lower{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:3rem clamp(2rem,6vw,5rem);margin-top:clamp(3rem,7vw,5rem);padding-top:2rem;border-top:2px solid var(--ink)}
-.lower p{margin-top:.75rem;max-width:56ch}
-.key{display:block;margin-top:1rem;padding:.875rem 1rem;background:var(--white);font:600 .9375rem/1.5 "Public Sans",sans-serif;overflow-wrap:anywhere}
-button{margin-top:.75rem;padding:.625rem 1rem;border:0;background:var(--ink);color:var(--white);font:600 1rem "Public Sans",sans-serif;cursor:pointer}
-button:hover{background:#0a3527}
-.links{list-style:none;padding:0;margin-top:.75rem}
-.links li{padding:.625rem 0;border-bottom:1px solid var(--rule)}
-.links span{display:block;font-size:.9375rem}
-@media(max-width:44rem){.lower{grid-template-columns:1fr}}
+html{background:var(--room)}
+body{color:var(--fg);font:400 1rem/1.55 Geist,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--fg);text-decoration-color:var(--gold);text-underline-offset:.28em}
+a:hover{color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+::selection{background:var(--gold);color:var(--room)}
+#scene,.flat{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.flat{display:none;padding:12vh 8vw 45vh;stroke:var(--gold)}
+.no3d #scene{display:none}.no3d .flat{display:block}
+.in{width:min(76rem,100% - 3rem);margin:0 auto}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:2rem 0 clamp(2rem,6vh,4.5rem);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.hero:active{cursor:grabbing}
+.hero{position:relative}
+.hero::before{content:"";position:absolute;inset:30% 45% 0 0;z-index:-1;background:radial-gradient(ellipse 72% 52% at 32% 46%,rgba(0,0,0,.88) 35%,transparent)}
+h1{font-size:clamp(3.1rem,8.2vw,7.25rem);font-weight:700;line-height:.95;letter-spacing:-.055em}
+.intro{font-size:clamp(1.0625rem,1.5vw,1.3125rem);line-height:1.45;max-width:46ch;text-wrap:balance;margin-top:1.1rem;color:var(--fg)}
+.record{margin-top:1.6rem;font-size:clamp(1.0625rem,1.5vw,1.3125rem);font-weight:600;color:var(--gold);min-height:1.5em;font-variant-numeric:tabular-nums}
+.record .missed{color:var(--red)}
+.note{color:var(--muted);max-width:44ch;margin-top:.25rem;min-height:3.1em}
+.more{background:linear-gradient(transparent,var(--room) 9rem);padding:11rem 0 4.5rem}
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:3rem clamp(2rem,7vw,6rem)}
+h2{font-size:1.5rem;font-weight:600;letter-spacing:-.025em;line-height:1.2}
+.cols p{color:var(--muted);margin-top:.75rem;max-width:52ch}
+.key{display:block;margin-top:1.25rem;font:500 clamp(.95rem,1.35vw,1.06rem)/1.5 Geist,sans-serif;color:var(--gold);overflow-wrap:anywhere}
+button{margin-top:1rem;padding:.6rem 1.1rem;border:0;border-radius:4px;background:var(--gold);color:var(--room);font:600 1rem Geist,sans-serif;cursor:pointer}
+button:hover{background:#ffc758}
+ul{list-style:none;padding:0;margin-top:.5rem}
+li{padding:.7rem 0;border-bottom:1px solid var(--edge)}
+li a{font-weight:500}
+li span{display:block;color:var(--muted);font-size:.9375rem}
+@media(max-width:46rem){.hero::before{inset:45% 0 0 0;background:linear-gradient(transparent,rgba(0,0,0,.8) 35%,rgba(0,0,0,.8) 70%,transparent)}.cols{grid-template-columns:1fr}.note{max-width:34ch}}
 </style>
 </head>
 <body>
-<main class="page">
-  <h1>bigch0pper</h1>
-  <p class="intro">An independent validator for the Post Fiat testnet, running on Google Cloud in the United States.</p>
+<canvas id="scene" aria-hidden="true"></canvas>
+<svg class="flat" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 40 160 160m0-120L40 160H160" stroke-width="20" stroke-linecap="round" fill="none"/></svg>
 
-  <section class="record" aria-live="polite">
-    <p class="result" id="result">Reading the last hour from the network…</p>
-    <canvas class="marks" id="marks" role="img" aria-label="One mark for each ledger in the last hour"></canvas>
-    <p class="longer" id="longer"></p>
-  </section>
+<main>
+  <section class="hero"><div class="in">
+    <h1>bigch0pper</h1>
+    <p class="intro">An independent validator on the Post Fiat testnet.</p>
+    <p class="record" id="record" aria-live="polite">Reading the last hour from the network…</p>
+    <p class="note" id="note"></p>
+  </div></section>
 
-  <div class="lower">
-    <section>
+  <section class="more"><div class="in cols">
+    <div>
       <h2>Check it yourself</h2>
       <p>This is the validator’s public key. The proof file on this domain names the same key, so you can confirm they belong together.</p>
       <code class="key" id="key">nHBkSE2FrwyDdL2LkCXEnZHiNpsSycD3BM87XRDmqC5uErdgB4Av</code>
       <button type="button" id="copy">Copy key</button>
-    </section>
-    <section>
+      <p id="longer"></p>
+    </div>
+    <div>
       <h2>Links</h2>
-      <ul class="links">
+      <ul>
         <li><a href="https://explorer.testnet.postfiat.org/network/validators">Network explorer</a><span>Every testnet validator, including this one</span></li>
         <li><a href="/.well-known/pft-ledger.toml">Proof file</a><span>Ties this domain to the key</span></li>
         <li><a href="https://github.com/postfiatorg/postfiatl1v2/pulls?q=is%3Apr+author%3Abradsbots+is%3Amerged">Merged code</a><span>My fixes to the new Post Fiat chain</span></li>
         <li><a href="https://github.com/bradsbots">GitHub</a><span>Where to reach me</span></li>
-        <li><a href="https://postfiat.org">Post Fiat</a><span>The project this validator supports</span></li>
+        <li><a href="https://postfiat.org">Post Fiat</a><span>The project behind the network</span></li>
       </ul>
-    </section>
-  </div>
+    </div>
+  </div></section>
 </main>
-<script>
-(function () {
-  var key = document.getElementById('key').textContent;
-  var result = document.getElementById('result'), longer = document.getElementById('longer');
-  var canvas = document.getElementById('marks'), hour = null;
-  function n(x) { return x.toLocaleString('en-US'); }
-  function pct(a) { return (Math.floor((a.total - a.missed) / a.total * 10000) / 100) + '%'; }
 
-  // One stroke per ledger. The network reports how many were missed, not which, so misses go last.
-  function draw() {
-    if (!hour) return;
-    var w = canvas.clientWidth, step = w < 600 ? 7 : 9, tall = w < 600 ? 14 : 20, gap = 8;
-    var cols = Math.floor(w / step), rows = Math.ceil(hour.total / cols), dpr = window.devicePixelRatio || 1;
-    var h = rows * (tall + gap);
-    canvas.style.height = h + 'px'; canvas.width = w * dpr; canvas.height = h * dpr;
-    var c = canvas.getContext('2d'); c.scale(dpr, dpr);
-    for (var i = 0; i < hour.total; i++) {
-      c.fillStyle = i < hour.total - hour.missed ? '#0f4a36' : '#b0281f';
-      c.fillRect((i % cols) * step, Math.floor(i / cols) * (tall + gap), 3, tall);
-    }
+<script type="module">
+const $ = (id) => document.getElementById(id), key = $('key').textContent;
+const n = (x) => x.toLocaleString('en-US');
+const pct = (a) => Math.floor((a.total - a.missed) / a.total * 10000) / 100 + '%';
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scene = null, hour = null;
+
+async function load() {
+  try {
+    const r = await fetch('https://vhs.testnet.postfiat.org/v1/network/validator/' + key, { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+    if (!r.ok) throw new Error(r.status);
+    const v = await r.json(), h = v.agreement_1h, d = v.agreement_24h, m = v.agreement_30day;
+    if (!h?.total) throw new Error('no recent ledgers');
+    const changed = !hour || hour.total !== h.total || hour.missed !== h.missed;
+    hour = h;
+    $('record').textContent = n(h.total) + ' ledgers in the last hour. ';
+    const s = document.createElement('span');
+    s.textContent = h.missed ? n(h.missed) + ' missed.' : 'None missed.';
+    if (h.missed) s.className = 'missed';
+    $('record').append(s);
+    $('note').textContent = scene ? 'Each gold block is one of them.' + (h.missed ? ' Red blocks are the misses.' : '') : '';
+    const parts = [];
+    if (d?.total) parts.push(pct(d) + ' of ledgers in the last 24 hours');
+    if (m?.total) parts.push(pct(m) + (m.incomplete ? ' since it joined in December 2026' : ' over the last 30 days'));
+    $('longer').textContent = parts.length ? 'It agreed with the network on ' + parts.join(' and ') + '.' : '';
+    if (scene && changed) scene.setRecord(h.total, h.missed);
+  } catch {
+    if (!hour) { $('record').textContent = 'The live record can’t be loaded right now.'; $('note').textContent = 'The network explorer, linked below, has this validator’s current record.'; }
   }
+}
+const first = load();
+try {
+  const { start } = await import('./assets/scene.js');
+  await Promise.race([first, new Promise((r) => setTimeout(r, 2500))]);
+  scene = start($('scene'), { total: hour?.total, missed: hour?.missed, still });
+  if (hour) $('note').textContent = 'Each gold block is one of them.' + (hour.missed ? ' Red blocks are the misses.' : '');
+} catch { document.documentElement.classList.add('no3d'); }
+setInterval(load, 60000);
 
-  function load() {
-    fetch('https://vhs.testnet.postfiat.org/v1/network/validator/' + key, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (v) {
-        var h = v.agreement_1h, d = v.agreement_24h, m = v.agreement_30day;
-        if (!h || !h.total) throw new Error('no recent ledgers');
-        hour = h;
-        result.textContent = n(h.total) + ' ledgers in the last hour. ';
-        var s = document.createElement('span');
-        s.textContent = h.missed ? n(h.missed) + ' missed.' : 'None missed.';
-        if (h.missed) s.className = 'missed';
-        result.appendChild(s);
-        var parts = [];
-        if (d && d.total) parts.push('It agreed with the network on ' + pct(d) + ' of ledgers in the last 24 hours');
-        if (m && m.total) parts.push((parts.length ? 'and ' : 'It agreed with the network on ') + pct(m) +
-          (m.incomplete ? ' since it joined in December 2026' : ' over the last 30 days'));
-        longer.textContent = 'Each mark is one ledger. ' + parts.join(' ') + (parts.length ? '.' : '');
-        draw();
-      })
-      .catch(function () {
-        if (hour) return;
-        result.textContent = 'The live record can’t be loaded right now.';
-        longer.textContent = 'Use the network explorer below to see this validator’s current record.';
-      });
-  }
-  load(); setInterval(load, 60000); window.addEventListener('resize', draw);
-
-  document.getElementById('copy').addEventListener('click', function () {
-    var b = this;
-    navigator.clipboard.writeText(key).then(function () {
-      b.textContent = 'Key copied'; setTimeout(function () { b.textContent = 'Copy key'; }, 2000);
-    }, function () { getSelection().selectAllChildren(document.getElementById('key')); });
-  });
-})();
+$('copy').addEventListener('click', async (e) => {
+  try { await navigator.clipboard.writeText(key); e.target.textContent = 'Key copied'; setTimeout(() => { e.target.textContent = 'Copy key'; }, 2000); }
+  catch { getSelection().selectAllChildren($('key')); }
+});
 </script>
 </body>
 </html>
